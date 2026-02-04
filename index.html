@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page - @sengkuninet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET DAN DASAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f5f7fa 0%, #f9f9f9 100%);
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 3px solid #000;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar .hamburger {
+            font-size: 26px;
+            cursor: pointer;
+            color: #000;
+            padding: 8px;
+            transition: all 0.3s;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar .hamburger:hover {
+            background-color: #000;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .navbar .title {
+            font-size: 22px;
+            font-weight: 700;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #000;
+            letter-spacing: 0.5px;
+        }
+        
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100%;
+            background-color: #fff;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            padding: 25px;
+            border-right: 2px solid #000;
+        }
+        
+        .sidebar.active {
+            left: 0;
+        }
+        
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .sidebar-header h3 {
+            font-size: 24px;
+            color: #000;
+            font-weight: 700;
+        }
+        
+        .sidebar-header .close-btn {
+            font-size: 26px;
+            cursor: pointer;
+            color: #000;
+            padding: 8px;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            background-color: #f8f9fa;
+        }
+        
+        .sidebar-header .close-btn:hover {
+            background-color: #000;
+            color: white;
+            transform: rotate(90deg);
+        }
+        
+        .contact-link {
+            display: block;
+            background: linear-gradient(135deg, #25D366 0%, #1da851 100%);
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.25);
+            border: none;
+        }
+        
+        .contact-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.35);
+        }
+        
+        .contact-link i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        /* MAIN CONTENT */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .profile-pic {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 6px solid #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+        }
+        
+        .profile-pic:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .username {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #000;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .username::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #FFD700;
+            border-radius: 2px;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC800 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 35px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-box p {
+            font-weight: 700;
+            color: #333;
+            font-size: 17px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .select-btn {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .select-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+        
+        .select-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        /* MODAL OVERLAY */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* PAYMENT SELECTION MODAL - DIPERBAIKI TOTAL */
+        .payment-modal {
+            background-color: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 520px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            transform: translateY(30px) scale(0.95);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            overflow: hidden;
+        }
+        
+        .modal-overlay.active .payment-modal {
+            transform: translateY(0) scale(1);
+        }
+        
+        .payment-modal h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #000;
+            font-size: 24px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .payment-modal h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #000, #666);
+            border-radius: 2px;
+        }
+        
+        /* PAYMENT OPTIONS - DIPERBAIKI TOTAL */
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        @media (min-width: 480px) {
+            .payment-options {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* PAYMENT OPTION - DIPERBAIKI TOTAL */
+        .payment-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 12px;
+            border: 2px solid #eaeaea;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #fff;
+            position: relative;
+            min-height: 120px;
+            width: 100%;
+            aspect-ratio: 1/1;
+        }
+        
+        .payment-option:hover {
+            border-color: #000;
+            background-color: #f8f9fa;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .payment-option.selected {
+            border-color: #000;
+            background-color: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .payment-option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 22px;
+            height: 22px;
+            background-color: #000;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .payment-option img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .payment-option:hover img {
+            transform: scale(1.1);
+        }
+        
+        .payment-option span {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        /* QRIS OPTION KHUSUS */
+        .qris-option {
+            grid-column: span 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 12px;
+            border: 2px solid #eaeaea;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #fff;
+            position: relative;
+            min-height: 120px;
+            aspect-ratio: 2/1;
+        }
+        
+        @media (min-width: 480px) {
+            .qris-option {
+                grid-column: span 1;
+                aspect-ratio: 1/1;
+            }
+        }
+        
+        .qris-option:hover {
+            border-color: #000;
+            background-color: #f8f9fa;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .qris-option.selected {
+            border-color: #000;
+            background-color: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .qris-option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 22px;
+            height: 22px;
+            background-color: #000;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .qris-option img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .qris-option:hover img {
+            transform: scale(1.1);
+        }
+        
+        .qris-option span {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        /* CONFIRM BUTTON */
+        .confirm-btn {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 17px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            width: 100%;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+        
+        .confirm-btn:hover {
+            background: linear-gradient(135deg, #333 0%, #000 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .confirm-btn:disabled {
+            background: linear-gradient(135deg, #aaa 0%, #888 100%);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* ERROR NOTIFICATION */
+        .error-notification {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            color: #c62828;
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #c62828;
+        }
+        
+        .error-notification.active {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        /* PAYMENT DETAIL MODAL */
+        .payment-detail-modal {
+            background-color: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 480px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            transform: translateY(30px) scale(0.95);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            overflow: hidden;
+        }
+        
+        .modal-overlay.active .payment-detail-modal {
+            transform: translateY(0) scale(1);
+        }
+        
+        .payment-detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .payment-detail-header img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-right: 18px;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.1));
+        }
+        
+        .payment-detail-header h3 {
+            font-size: 24px;
+            color: #000;
+            font-weight: 700;
+        }
+        
+        .payment-info {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .payment-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #333;
+            letter-spacing: 0.5px;
+        }
+        
+        .payment-number {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #000;
+            letter-spacing: 1.5px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            border: 2px dashed #ddd;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #3d8b40 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.2);
+        }
+        
+        .copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        }
+        
+        /* QRIS DETAIL */
+        .qris-image-container {
+            width: 100%;
+            max-width: 260px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .qris-detail-image {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 2px solid #ddd;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            background-color: white;
+            padding: 10px;
+        }
+        
+        .qris-detail-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .qris-note {
+            font-size: 13px;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #3d8b40 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            display: block;
+            margin: 20px auto;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        }
+        
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .back-btn {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e9e9e9 100%);
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 14px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: linear-gradient(135deg, #e9e9e9 0%, #ddd 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .button-group .copy-btn, 
+        .button-group .back-btn {
+            flex: 1;
+        }
+        
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+            background-color: #f9f9f9;
+            width: 100%;
+        }
+        
+        /* LOGO FALLBACK */
+        .logo-fallback {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #333;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* QRIS LOADING */
+        .qris-loading {
+            width: 100%;
+            height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+            border-radius: 15px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0,0,0,0.1);
+            border-radius: 50%;
+            border-top-color: #000;
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="title">Home</div>
+    </div>
+    
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <div class="close-btn" id="closeSidebar">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        <p>Kontak penjual untuk informasi lebih lanjut:</p>
+        <a href="https://wa.me/6282243047166" target="_blank" class="contact-link">
+            <i class="fab fa-whatsapp"></i> Contacts
+        </a>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="profile-pic">
+            <img src="https://files.catbox.moe/1lm7ph.jpg" alt="Profile Picture" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"150\" height=\"150\"><rect width=\"150\" height=\"150\" fill=\"%23f0f0f0\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" fill=\"%23333\" text-anchor=\"middle\" dy=\".3em\">Profile</text></svg>'">
+        </div>
+        <div class="username">@sengkuninet</div>
+        
+        <div class="info-box">
+            <p>PILIH METODE PEMBAYARAN DENGAN MENGKLIK TOMBOL DIBAWAH INI</p>
+        </div>
+        
+        <button class="select-btn" id="openPaymentModal">
+            <i class="fas fa-wallet" style="margin-right: 10px;"></i> PILIH METODE
+        </button>
+        
+        <footer>
+            &copy; 2026 @sengkuninet | Halaman Pembayaran
+        </footer>
+    </div>
+    
+    <!-- Payment Selection Modal - DIPERBAIKI -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="payment-modal">
+            <h2>Select Payment Method</h2>
+            
+            <div class="error-notification" id="errorNotification">
+                <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i> HARAP PILIH SALAH SATU METODE PEMBAYARAN
+            </div>
+            
+            <div class="payment-options">
+                <!-- DANA -->
+                <div class="payment-option" data-method="dana">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" alt="DANA" 
+                         onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-fallback\'>DANA</div><span>DANA</span>';">
+                    <span>DANA</span>
+                </div>
+                
+                <!-- ShopeePay -->
+                <div class="payment-option" data-method="shopeepay">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/ShopeePay_logo.svg" alt="ShopeePay" 
+                         onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-fallback\'>SPAY</div><span>ShopeePay</span>';">
+                    <span>ShopeePay</span>
+                </div>
+                
+                <!-- GoPay -->
+                <div class="payment-option" data-method="gopay">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg" alt="GoPay" 
+                         onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-fallback\'>GOPAY</div><span>GoPay</span>';">
+                    <span>GoPay</span>
+                </div>
+                
+                <!-- BRI -->
+                <div class="payment-option" data-method="bri">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Logo_Bank_BRI_%28pita%29.svg" alt="BRI" 
+                         onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-fallback\'>BRI</div><span>BRI</span>';">
+                    <span>BRI</span>
+                </div>
+                
+                <!-- QRIS -->
+                <div class="qris-option" data-method="qris">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/QRIS_logo.svg" alt="QRIS" 
+                         onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-fallback\'>QRIS</div><span>QRIS</span>';">
+                    <span>QRIS</span>
+                </div>
+            </div>
+            
+            <button class="confirm-btn" id="confirmMethod" disabled>
+                <i class="fas fa-check-circle" style="margin-right: 8px;"></i> Confirm Method
+            </button>
+        </div>
+    </div>
+    
+    <!-- Payment Detail Modals -->
+    
+    <!-- DANA Detail Modal -->
+    <div class="modal-overlay" id="danaDetailModal">
+        <div class="payment-detail-modal">
+            <div class="payment-detail-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" alt="DANA" 
+                     onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-fallback\'>DANA</div><h3>DANA</h3>';">
+                <h3>DANA</h3>
+            </div>
+            
+            <div class="payment-info">
+                <div class="payment-title">BAYAR VIA DANA</div>
+                <div class="payment-number">085600409940</div>
+                <div class="button-group">
+                    <button class="copy-btn" data-number="085600409940">
+                        <i class="fas fa-copy" style="margin-right: 8px;"></i> Salin
+                    </button>
+                    <button class="back-btn" data-back="paymentModal">
+                        <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> BACK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ShopeePay Detail Modal -->
+    <div class="modal-overlay" id="shopeepayDetailModal">
+        <div class="payment-detail-modal">
+            <div class="payment-detail-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/ShopeePay_logo.svg" alt="ShopeePay" 
+                     onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-fallback\'>SPAY</div><h3>SHOPEEPAY</h3>';">
+                <h3>SHOPEEPAY</h3>
+            </div>
+            
+            <div class="payment-info">
+                <div class="payment-title">BAYAR VIA SHOPEEPAY</div>
+                <div class="payment-number">085600409940</div>
+                <div class="button-group">
+                    <button class="copy-btn" data-number="085600409940">
+                        <i class="fas fa-copy" style="margin-right: 8px;"></i> Salin
+                    </button>
+                    <button class="back-btn" data-back="paymentModal">
+                        <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> BACK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- GoPay Detail Modal -->
+    <div class="modal-overlay" id="gopayDetailModal">
+        <div class="payment-detail-modal">
+            <div class="payment-detail-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg" alt="GoPay" 
+                     onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-fallback\'>GOPAY</div><h3>GOPAY</h3>';">
+                <h3>GOPAY</h3>
+            </div>
+            
+            <div class="payment-info">
+                <div class="payment-title">BAYAR VIA GOPAY</div>
+                <div class="payment-number">082243047166</div>
+                <div class="button-group">
+                    <button class="copy-btn" data-number="082243047166">
+                        <i class="fas fa-copy" style="margin-right: 8px;"></i> Salin
+                    </button>
+                    <button class="back-btn" data-back="paymentModal">
+                        <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> BACK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- BRI Detail Modal -->
+    <div class="modal-overlay" id="briDetailModal">
+        <div class="payment-detail-modal">
+            <div class="payment-detail-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Logo_Bank_BRI_%28pita%29.svg" alt="BRI" 
+                     onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-fallback\'>BRI</div><h3>BRI</h3>';">
+                <h3>BRI</h3>
+            </div>
+            
+            <div class="payment-info">
+                <div class="payment-title">BAYAR VIA BRI</div>
+                <div class="payment-number">6614 0101 8502 538</div>
+                <div class="button-group">
+                    <button class="copy-btn" data-number="6614 0101 8502 538">
+                        <i class="fas fa-copy" style="margin-right: 8px;"></i> Salin
+                    </button>
+                    <button class="back-btn" data-back="paymentModal">
+                        <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> BACK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- QRIS Detail Modal -->
+    <div class="modal-overlay" id="qrisDetailModal">
+        <div class="payment-detail-modal">
+            <div class="payment-detail-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/QRIS_logo.svg" alt="QRIS" 
+                     onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-fallback\'>QRIS</div><h3>QRIS</h3>';">
+                <h3>QRIS</h3>
+            </div>
+            
+            <div class="payment-info">
+                <div class="payment-title">BAYAR VIA QRIS</div>
+                <div class="qris-image-container" id="qrisImageContainer">
+                    <!-- QRIS image akan dimuat di sini -->
+                </div>
+                <p class="qris-note">Scan QR code di atas untuk melakukan pembayaran</p>
+                <button class="download-btn" id="downloadQris">
+                    <i class="fas fa-download" style="margin-right: 8px;"></i> Download Qris
+                </button>
+                <button class="back-btn" data-back="paymentModal">
+                    <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> BACK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const hamburger = document.getElementById('hamburger');
+        const sidebar = document.getElementById('sidebar');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const openPaymentModalBtn = document.getElementById('openPaymentModal');
+        const paymentModal = document.getElementById('paymentModal');
+        const confirmMethodBtn = document.getElementById('confirmMethod');
+        const errorNotification = document.getElementById('errorNotification');
+        const downloadQrisBtn = document.getElementById('downloadQris');
+        const qrisImageContainer = document.getElementById('qrisImageContainer');
+        
+        // Payment method elements
+        const paymentOptions = document.querySelectorAll('.payment-option, .qris-option');
+        
+        // Detail modals
+        const danaDetailModal = document.getElementById('danaDetailModal');
+        const shopeepayDetailModal = document.getElementById('shopeepayDetailModal');
+        const gopayDetailModal = document.getElementById('gopayDetailModal');
+        const briDetailModal = document.getElementById('briDetailModal');
+        const qrisDetailModal = document.getElementById('qrisDetailModal');
+        
+        // State
+        let selectedMethod = null;
+        let qrisImageUrl = 'https://files.catbox.moe/78tuwa.jpg';
+        
+        // Sidebar Toggle
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            closeAllModals();
+        });
+        
+        closeSidebar.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+        });
+        
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!sidebar.contains(e.target) && e.target !== hamburger && !e.target.classList.contains('hamburger')) {
+                sidebar.classList.remove('active');
+            }
+        });
+        
+        // Payment Modal Toggle
+        openPaymentModalBtn.addEventListener('click', () => {
+            paymentModal.classList.add('active');
+            // Reset selection
+            selectedMethod = null;
+            paymentOptions.forEach(option => {
+                option.classList.remove('selected');
+            });
+            confirmMethodBtn.disabled = true;
+            errorNotification.classList.remove('active');
+        });
+        
+        // Close modal when clicking outside
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                closeAllModals();
+            }
+        });
+        
+        // Payment Option Selection
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                paymentOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+                
+                // Set selected method
+                selectedMethod = option.getAttribute('data-method');
+                
+                // Enable confirm button
+                confirmMethodBtn.disabled = false;
+                
+                // Hide error notification if visible
+                errorNotification.classList.remove('active');
+            });
+        });
+        
+        // Confirm Payment Method
+        confirmMethodBtn.addEventListener('click', () => {
+            if (!selectedMethod) {
+                errorNotification.classList.add('active');
+                return;
+            }
+            
+            // Close payment selection modal
+            paymentModal.classList.remove('active');
+            
+            // Show appropriate detail modal
+            setTimeout(() => {
+                switch(selectedMethod) {
+                    case 'dana':
+                        danaDetailModal.classList.add('active');
+                        break;
+                    case 'shopeepay':
+                        shopeepayDetailModal.classList.add('active');
+                        break;
+                    case 'gopay':
+                        gopayDetailModal.classList.add('active');
+                        break;
+                    case 'bri':
+                        briDetailModal.classList.add('active');
+                        break;
+                    case 'qris':
+                        loadQrisImage();
+                        qrisDetailModal.classList.add('active');
+                        break;
+                }
+            }, 300);
+        });
+        
+        // Copy to Clipboard Functionality
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('copy-btn') || e.target.closest('.copy-btn')) {
+                const btn = e.target.classList.contains('copy-btn') ? e.target : e.target.closest('.copy-btn');
+                const number = btn.getAttribute('data-number');
+                copyToClipboard(number);
+                
+                // Visual feedback
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check" style="margin-right: 8px;"></i> Tersalin!';
+                btn.style.background = 'linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%)';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'linear-gradient(135deg, #4CAF50 0%, #3d8b40 100%)';
+                }, 2000);
+            }
+        });
+        
+        // Back Button Functionality
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('back-btn') || e.target.closest('.back-btn')) {
+                const btn = e.target.classList.contains('back-btn') ? e.target : e.target.closest('.back-btn');
+                const targetModalId = btn.getAttribute('data-back');
+                closeAllModals();
+                
+                setTimeout(() => {
+                    if (targetModalId === 'paymentModal') {
+                        paymentModal.classList.add('active');
+                    }
+                }, 300);
+            }
+        });
+        
+        // Load QRIS Image dengan loading state
+        function loadQrisImage() {
+            // Tampilkan loading spinner
+            qrisImageContainer.innerHTML = `
+                <div class="qris-loading">
+                    <div class="spinner"></div>
+                    <p>Memuat QR Code...</p>
+                </div>
+            `;
+            
+            // Buat gambar baru
+            const img = new Image();
+            img.src = qrisImageUrl;
+            img.alt = 'QR Code';
+            img.className = 'qris-detail-image';
+            
+            img.onload = function() {
+                // Ganti loading spinner dengan gambar
+                qrisImageContainer.innerHTML = '';
+                qrisImageContainer.appendChild(img);
+                
+                // Tambahkan event untuk preview lebih besar
+                img.addEventListener('click', function() {
+                    const currentScale = this.style.transform === 'scale(1.5)' ? 1 : 1.5;
+                    this.style.transform = `scale(${currentScale})`;
+                    this.style.transition = 'transform 0.3s ease';
+                });
+            };
+            
+            img.onerror = function() {
+                // Fallback jika gambar tidak bisa dimuat
+                qrisImageContainer.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #ff9800; margin-bottom: 15px;"></i>
+                        <p>Gagal memuat QR Code.</p>
+                    </div>
+                `;
+            };
+        }
+        
+        // Download QRIS
+        downloadQrisBtn.addEventListener('click', async () => {
+            try {
+                // Tampilkan loading state pada tombol
+                const originalText = downloadQrisBtn.innerHTML;
+                downloadQrisBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i> Memproses...';
+                downloadQrisBtn.disabled = true;
+                
+                // Menggunakan fetch untuk mendapatkan gambar
+                const response = await fetch(qrisImageUrl, {
+                    mode: 'cors',
+                    cache: 'no-cache'
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Gagal mengambil gambar QRIS');
+                }
+                
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                
+                // Membuat elemen link untuk download
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = `qris-sengkuninet.jpg`;
+                link.style.display = 'none';
+                
+                // Menambahkan ke dokumen dan mengklik
+                document.body.appendChild(link);
+                link.click();
+                
+                // Membersihkan
+                setTimeout(() => {
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(blobUrl);
+                }, 100);
+                
+                // Visual feedback sukses
+                downloadQrisBtn.innerHTML = '<i class="fas fa-check" style="margin-right: 8px;"></i> Berhasil!';
+                downloadQrisBtn.style.background = 'linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%)';
+                
+                setTimeout(() => {
+                    downloadQrisBtn.innerHTML = originalText;
+                    downloadQrisBtn.style.background = 'linear-gradient(135deg, #4CAF50 0%, #3d8b40 100%)';
+                    downloadQrisBtn.disabled = false;
+                }, 2000);
+                
+            } catch (error) {
+                console.error('Error downloading QRIS:', error);
+                
+                // Fallback method menggunakan link langsung
+                downloadQrisBtn.innerHTML = '<i class="fas fa-exclamation-triangle" style="margin-right: 8px;"></i> Gagal, coba lagi';
+                downloadQrisBtn.style.background = 'linear-gradient(135deg, #f44336 0%, #d32f2f 100%)';
+                
+                setTimeout(() => {
+                    downloadQrisBtn.innerHTML = '<i class="fas fa-download" style="margin-right: 8px;"></i> Download Qris';
+                    downloadQrisBtn.style.background = 'linear-gradient(135deg, #4CAF50 0%, #3d8b40 100%)';
+                    downloadQrisBtn.disabled = false;
+                }, 1500);
+            }
+        });
+        
+        // Utility Functions
+        function closeAllModals() {
+            const modals = document.querySelectorAll('.modal-overlay');
+            modals.forEach(modal => modal.classList.remove('active'));
+        }
+        
+        function copyToClipboard(text) {
+            // Remove spaces for account numbers
+            const cleanText = text.replace(/\s/g, '');
+            
+            // Create a temporary textarea element
+            const textarea = document.createElement('textarea');
+            textarea.value = cleanText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            
+            // Select and copy the text
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Error copying text:', err);
+            }
+            
+            // Remove the textarea
+            document.body.removeChild(textarea);
+        }
+        
+        // Add animation to profile image on load
+        window.addEventListener('load', () => {
+            const profilePic = document.querySelector('.profile-pic');
+            profilePic.style.transform = 'scale(0) rotate(0deg)';
+            profilePic.style.transition = 'transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            
+            setTimeout(() => {
+                profilePic.style.transform = 'scale(1) rotate(360deg)';
+            }, 300);
+            
+            // Preload QRIS image saat halaman dimuat
+            loadQrisImage();
+        });
+        
+        // Tambahkan efek keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAllModals();
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</head>
+</html>
+ 
